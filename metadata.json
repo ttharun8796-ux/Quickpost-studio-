@@ -1,0 +1,6 @@
+{
+  "name": "QuickPost Studio",
+  "description": "100% free, zero-ads mobile creator studio for YouTubers, Instagram/Facebook creators, and farmers with Telugu, Hindi, and English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
