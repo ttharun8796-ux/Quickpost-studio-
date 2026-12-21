@@ -1,0 +1,38 @@
+{
+  "name": "QuickPost Studio",
+  "short_name": "QuickPost",
+  "description": "100% free, zero-ads mobile-first creator studio for YouTubers, Instagram/Facebook creators, and farmers with Telugu, Hindi, and English support.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0D7A52",
+  "background_color": "#FAF8F4",
+  "categories": ["photo", "video", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
