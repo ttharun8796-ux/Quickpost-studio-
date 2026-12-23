@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://image.pollinations.ai; connect-src 'self' https://image.pollinations.ai; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;"
+    />
+    <meta name="theme-color" content="#0D7A52" />
+    <meta
+      name="description"
+      content="100% free, zero-ads static creator studio PWA for YouTubers, Instagram/Facebook creators, and farmers with Telugu, Hindi, and English support."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="QuickPost" />
+    <title>QuickPost Studio — Free Creator Studio (Telugu / हिन्दी / EN)</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <noscript>
+      <div style="padding:24px;font-family:system-ui,sans-serif;text-align:center;">
+        <h1>QuickPost Studio</h1>
+        <p>Please enable JavaScript to use the free Photo Studio, Video Studio, and Platform Kit.</p>
+      </div>
+    </noscript>
+
+    <div class="app-shell">
+      <nav id="nav-rail" class="nav-rail" aria-label="Studio navigation"></nav>
+
+      <div class="main-column">
+        <header class="top-header">
+          <div class="brand-group">
+            <img src="./icon-192.png" alt="QuickPost Studio logo" class="brand-icon" />
+            <div class="brand-text">
+              <h1 class="brand-title">QuickPost Studio</h1>
+              <p class="brand-subtitle">100% Free • Zero Ads • Telugu / हिन्दी / EN</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button id="header-install-btn" type="button" class="btn btn-tonal btn-sm is-hidden">
+              Install App
+            </button>
+            <button
+              id="theme-toggle-btn"
+              type="button"
+              class="icon-btn"
+              aria-label="Toggle light or dark theme"
+            ></button>
+          </div>
+        </header>
+
+        <main class="content-wrap">
+          <!-- ==================== PHOTO STUDIO ==================== -->
+          <div id="tab-photo" class="tab-panel" data-panel="photo">
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="photo"></div>
+                <div>
+                  <h2 class="card-title">Live Canvas Preview</h2>
+                  <p id="photo-canvas-subtitle" class="card-subtitle">
+                    Drag up/down to position text • YouTube Thumbnail (1280×720)
+                  </p>
+                </div>
+              </div>
+              <div class="canvas-stage-wrap">
+                <div id="photo-canvas-frame" class="canvas-frame" role="img" aria-label="Interactive Photo Studio preview">
+                  <canvas id="photo-canvas" class="preview-canvas"></canvas>
+                  <div class="drag-hint">↕ Drag text</div>
+                  <div id="photo-loader" class="canvas-overlay-loader is-hidden">
+                    <div class="spinner"></div>
+                    <span>Generating AI artwork...</span>
+                  </div>
+                </div>
+              </div>
+              <div id="photo-ratio-chips" class="chip-row"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="sparkles"></div>
+                <div>
+                  <h2 class="card-title">AI Background &amp; Multilingual Text</h2>
+                  <p class="card-subtitle">Supports Telugu, Hindi, and English keyboards &amp; copy-paste</p>
+                </div>
+              </div>
+              <div class="field-group">
+                <span class="field-label inline-label">
+                  <span data-icon="translate"></span> One-tap sample creator text:
+                </span>
+                <div id="photo-sample-chips" class="chip-row"></div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="photo-prompt-input">AI Background Image Prompt</label>
+                <textarea
+                  id="photo-prompt-input"
+                  class="textarea-input"
+                  rows="2"
+                  placeholder="Describe the scene (e.g., sunny green farm, studio desk)..."
+                ></textarea>
+              </div>
+              <p id="photo-error-text" class="error-text is-hidden"></p>
+              <div class="btn-row">
+                <button id="photo-generate-btn" type="button" class="btn btn-primary btn-flex">
+                  <span data-icon="sparkles"></span>
+                  <span id="photo-generate-label">Generate Photo</span>
+                </button>
+                <button id="photo-remix-btn" type="button" class="btn btn-tonal">
+                  <span data-icon="refresh"></span>
+                  Remix
+                </button>
+                <label class="btn btn-outline file-upload-label">
+                  <span data-icon="upload"></span>
+                  Upload Photo
+                  <input id="photo-file-input" type="file" accept="image/*" class="file-upload-input" />
+                </label>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="type"></div>
+                <div>
+                  <h2 class="card-title">Thumbnail &amp; Post Titles</h2>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="photo-title-input">Main Title (Telugu / हिन्दी / English)</label>
+                <input id="photo-title-input" type="text" class="text-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="photo-subtitle-input">Subtitle</label>
+                <input id="photo-subtitle-input" type="text" class="text-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="photo-badge-input">Optional Channel / Farmer Name Badge</label>
+                <input id="photo-badge-input" type="text" class="text-input" />
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="palette"></div>
+                <div>
+                  <h2 class="card-title">Text Style &amp; Position</h2>
+                </div>
+              </div>
+              <div class="field-group">
+                <label id="photo-fontsize-label" class="field-label" for="photo-fontsize-slider">Font Size: 56 pt</label>
+                <input id="photo-fontsize-slider" type="range" class="slider-input" min="28" max="84" value="56" />
+              </div>
+              <div class="field-group">
+                <label id="photo-scrim-label" class="field-label" for="photo-scrim-slider">Backdrop Contrast Scrim: 45%</label>
+                <input id="photo-scrim-slider" type="range" class="slider-input" min="0" max="85" value="45" />
+              </div>
+              <div class="field-group">
+                <span class="field-label">Text Color</span>
+                <div id="photo-color-swatches" class="swatch-row"></div>
+              </div>
+              <div class="switch-row">
+                <span>Text Drop Shadow</span>
+                <button
+                  id="photo-shadow-switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  class="toggle-switch"
+                >
+                  <span class="toggle-thumb"></span>
+                </button>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Quick Vertical Placement</span>
+                <div id="photo-position-chips" class="chip-row"></div>
+              </div>
+            </section>
+
+            <section class="card card-subtle">
+              <div class="header-title-wrap">
+                <h3 class="card-title">Instant Export (Zero Watermark)</h3>
+                <div id="photo-format-chips" class="chip-row"></div>
+              </div>
+              <div class="btn-row">
+                <button id="photo-download-btn" type="button" class="btn btn-secondary btn-flex">
+                  <span data-icon="download"></span>
+                  <span id="photo-download-label">Save PNG</span>
+                </button>
+                <button id="photo-share-btn" type="button" class="btn btn-outline btn-flex">
+                  <span data-icon="share"></span>
+                  Share
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== VIDEO STUDIO ==================== -->
+          <div id="tab-video" class="tab-panel" data-panel="video" hidden>
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="video"></div>
+                <div>
+                  <h2 class="card-title">Video Preview &amp; Voiceover</h2>
+                  <p id="video-subtitle" class="card-subtitle">9:16 Shorts / Reels • 4 scene(s)</p>
+                </div>
+              </div>
+              <div class="canvas-stage-wrap">
+                <div class="canvas-frame video-frame">
+                  <canvas id="video-canvas" class="preview-canvas"></canvas>
+                  <div id="video-scene-badge" class="scene-badge">Scene 1/4</div>
+                </div>
+              </div>
+              <div id="video-ratio-chips" class="chip-row"></div>
+              <button id="video-preview-btn" type="button" class="btn btn-primary">
+                <span id="video-preview-icon" data-icon="play"></span>
+                <span id="video-preview-label">Play Slideshow + Voiceover</span>
+              </button>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="sparkles"></div>
+                <div>
+                  <h2 class="card-title">Multi-Line Video Script</h2>
+                  <p class="card-subtitle">Each line becomes a scene image + burned-in caption (max 8 lines)</p>
+                </div>
+              </div>
+              <div class="field-group">
+                <span class="field-label inline-label">
+                  <span data-icon="translate"></span> One-tap sample script:
+                </span>
+                <div id="video-sample-chips" class="chip-row"></div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="video-script-input">
+                  Type or paste script lines (Telugu / हिन्दी / English)
+                </label>
+                <textarea
+                  id="video-script-input"
+                  class="textarea-input"
+                  rows="5"
+                  placeholder="Line 1: Scene description...&#10;Line 2: Next scene..."
+                ></textarea>
+              </div>
+              <p id="video-error-text" class="error-text is-hidden"></p>
+              <button id="video-generate-btn" type="button" class="btn btn-primary">
+                <span data-icon="sparkles"></span>
+                <span id="video-generate-label">Generate All Scene Images (4)</span>
+              </button>
+              <div id="video-gen-progress" class="progress-track is-hidden">
+                <div class="progress-fill progress-indeterminate"></div>
+              </div>
+            </section>
+
+            <section id="video-scenes-card" class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="video"></div>
+                <div>
+                  <h2 id="video-scenes-title" class="card-title">Scene Breakdown (4)</h2>
+                </div>
+              </div>
+              <div id="video-scene-list" class="scene-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="mic"></div>
+                <div>
+                  <h2 class="card-title">Voiceover &amp; Pacing</h2>
+                </div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Voiceover Language (Web Speech API with safe fallback)</span>
+                <div id="video-voice-chips" class="chip-row"></div>
+              </div>
+              <div class="field-group">
+                <label id="video-duration-label" class="field-label" for="video-duration-slider">
+                  Duration per scene: 3.5 sec
+                </label>
+                <input id="video-duration-slider" type="range" class="slider-input" min="20" max="65" value="35" />
+              </div>
+              <div class="field-group">
+                <label id="video-speed-label" class="field-label" for="video-speed-slider">
+                  Speech Speed: 100%
+                </label>
+                <input id="video-speed-slider" type="range" class="slider-input" min="75" max="135" value="100" />
+              </div>
+            </section>
+
+            <section class="card card-subtle">
+              <h3 class="card-title">Record &amp; Download Video (Zero Watermark)</h3>
+              <p class="muted-text">
+                Uses HTML5 Canvas + MediaRecorder (.webm / .mp4). If your browser doesn't support MediaRecorder, it safely falls back to downloading a high-res storyboard PNG sheet.
+              </p>
+              <div id="video-record-progress-wrap" class="is-hidden">
+                <div class="progress-track">
+                  <div id="video-record-progress-bar" class="progress-fill" style="width:0%"></div>
+                </div>
+                <p id="video-record-progress-text" class="muted-text">Recording video: 0%</p>
+              </div>
+              <div class="btn-row">
+                <button id="video-export-btn" type="button" class="btn btn-secondary btn-flex">
+                  <span data-icon="download"></span>
+                  <span id="video-export-label">Download Video</span>
+                </button>
+                <button id="video-share-btn" type="button" class="btn btn-outline btn-flex">
+                  <span data-icon="share"></span>
+                  Share Video
+                </button>
+                <button id="video-storyboard-btn" type="button" class="btn btn-outline">
+                  <span data-icon="photo"></span>
+                  Save Storyboard PNG
+                </button>
+              </div>
+              <p id="video-last-export" class="muted-text is-hidden"></p>
+            </section>
+          </div>
+
+          <!-- ==================== PLATFORM KIT ==================== -->
+          <div id="tab-kit" class="tab-panel" data-panel="kit" hidden>
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="sparkles"></div>
+                <div>
+                  <h2 class="card-title">Platform Ready Kit</h2>
+                  <p class="card-subtitle">Generate editable Titles, Descriptions, Captions &amp; Hashtags</p>
+                </div>
+              </div>
+              <div class="field-group">
+                <span class="field-label inline-label">
+                  <span data-icon="translate"></span> One-tap sample topic:
+                </span>
+                <div id="kit-sample-chips" class="chip-row"></div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kit-topic-input">
+                  Video or Post Topic (Telugu / हिन्दी / English)
+                </label>
+                <textarea
+                  id="kit-topic-input"
+                  class="textarea-input"
+                  rows="2"
+                  placeholder="Enter your video or farming topic..."
+                ></textarea>
+              </div>
+              <div class="btn-row">
+                <button id="kit-generate-btn" type="button" class="btn btn-primary btn-flex">
+                  <span data-icon="sparkles"></span>
+                  Generate Kit
+                </button>
+                <button id="kit-copy-all-btn" type="button" class="btn btn-outline">
+                  <span data-icon="copy"></span>
+                  Copy All
+                </button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="video"></div>
+                <div>
+                  <h2 class="card-title">YouTube Title &amp; Description</h2>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kit-yt-title">YouTube Title</label>
+                <input id="kit-yt-title" type="text" class="text-input" />
+                <div class="align-end">
+                  <button id="kit-copy-title-btn" type="button" class="btn btn-outline btn-sm">
+                    <span data-icon="copy"></span> Copy Title
+                  </button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kit-yt-desc">YouTube Description</label>
+                <textarea id="kit-yt-desc" class="textarea-input" rows="5"></textarea>
+                <div class="align-end">
+                  <button id="kit-copy-desc-btn" type="button" class="btn btn-outline btn-sm">
+                    <span data-icon="copy"></span> Copy Description
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="type"></div>
+                <div>
+                  <h2 class="card-title">Instagram / Facebook Caption &amp; Hashtags</h2>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kit-ig-caption">Instagram / Facebook Caption</label>
+                <textarea id="kit-ig-caption" class="textarea-input" rows="3"></textarea>
+                <div class="align-end">
+                  <button id="kit-copy-ig-btn" type="button" class="btn btn-outline btn-sm">
+                    <span data-icon="copy"></span> Copy Caption
+                  </button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kit-hashtags">Telugu / Hindi / English Hashtags</label>
+                <textarea id="kit-hashtags" class="textarea-input" rows="2"></textarea>
+                <div class="align-end">
+                  <button id="kit-copy-tags-btn" type="button" class="btn btn-outline btn-sm">
+                    <span data-icon="copy"></span> Copy Hashtags
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="cloud"></div>
+                <div>
+                  <h2 class="card-title">Direct Auto-Upload</h2>
+                  <p class="card-subtitle">Modular OAuth2 hooks ready for future API connection</p>
+                </div>
+              </div>
+              <div id="kit-oauth-list" class="scene-list"></div>
+            </section>
+          </div>
+
+          <!-- ==================== SETTINGS & PRIVACY ==================== -->
+          <div id="tab-settings" class="tab-panel" data-panel="settings" hidden>
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="install"></div>
+                <div>
+                  <h2 class="card-title">Install App (PWA)</h2>
+                  <p class="card-subtitle">Use QuickPost Studio full-screen from your Android home screen</p>
+                </div>
+              </div>
+              <button id="settings-install-btn" type="button" class="btn btn-primary is-hidden">
+                <span data-icon="install"></span>
+                Install QuickPost Studio
+              </button>
+              <p id="settings-install-hint" class="muted-text">
+                On Android Chrome: tap the 3-dot menu (⋮) → 'Add to Home screen' or 'Install app'. On iPhone Safari: tap Share → 'Add to Home Screen'.
+              </p>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="palette"></div>
+                <div>
+                  <h2 class="card-title">Appearance</h2>
+                  <p class="card-subtitle">Clean light &amp; dark modes built for outdoor farm &amp; studio lighting</p>
+                </div>
+              </div>
+              <div id="settings-theme-chips" class="chip-row"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="feedback"></div>
+                <div>
+                  <h2 class="card-title">Creator Feedback</h2>
+                  <p class="card-subtitle">Save suggestions locally or send via Email / WhatsApp</p>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="feedback-input">
+                  Your feedback or feature request (Telugu / हिन्दी / EN)
+                </label>
+                <textarea
+                  id="feedback-input"
+                  class="textarea-input"
+                  rows="3"
+                  placeholder="Tell us what template, language, or export feature helps you most..."
+                ></textarea>
+              </div>
+              <div class="btn-row">
+                <button id="feedback-save-btn" type="button" class="btn btn-primary btn-flex">
+                  Save Locally
+                </button>
+                <button id="feedback-email-btn" type="button" class="btn btn-outline">
+                  <span data-icon="mail"></span> Email
+                </button>
+                <button id="feedback-whatsapp-btn" type="button" class="btn btn-outline">
+                  <span data-icon="share"></span> WhatsApp
+                </button>
+              </div>
+              <div id="feedback-history-wrap" class="field-group is-hidden">
+                <span id="feedback-history-label" class="field-label">Saved Notes (0)</span>
+                <div id="feedback-history-list" class="scene-list"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="shield"></div>
+                <div>
+                  <h2 class="card-title">Privacy &amp; Local Storage</h2>
+                  <p class="card-subtitle">All drafts stay strictly in your browser • Zero tracking • Zero ads</p>
+                </div>
+              </div>
+              <p id="storage-size-text" class="muted-text">Saved drafts &amp; settings size: 0 B</p>
+              <p class="muted-text">
+                Only your sanitized, URL-encoded image prompts are sent over HTTPS to Pollinations.ai when you tap Generate. No API keys, logins, or analytics exist in this app.
+              </p>
+              <button id="clear-data-btn" type="button" class="btn btn-danger">
+                <span data-icon="trash"></span>
+                Clear All Local Data
+              </button>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div class="card-badge-icon" data-icon="phone"></div>
+                <div>
+                  <h2 class="card-title">Uninstall &amp; Removal Guide</h2>
+                  <p class="card-subtitle">How to remove QuickPost Studio anytime</p>
+                </div>
+              </div>
+              <div class="note-box">
+                <strong>From Android Home Screen:</strong>
+                <p class="note-box-text">
+                  1. Touch and hold the QuickPost Studio icon on your Home Screen.
+                  2. Tap 'App info' or drag to 'Uninstall' / 'Remove'.
+                  3. Confirm removal.
+                </p>
+                <strong>From Chrome Settings:</strong>
+                <p class="note-box-text-last">
+                  Open Chrome → Settings → Site settings → All sites → find this site → tap 'Delete &amp; reset' to clear cached files and drafts.
+                </p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <nav id="nav-bottom" class="nav-bottom" aria-label="Studio navigation"></nav>
+    </div>
+
+    <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+    <!-- Specs / Confirm Modal -->
+    <div id="modal-backdrop" class="modal-backdrop is-hidden">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <div id="modal-body" class="field-group"></div>
+        <div id="modal-actions" class="btn-row btn-row-end"></div>
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

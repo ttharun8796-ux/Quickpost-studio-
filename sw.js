@@ -1,10 +1,10 @@
-const CACHE_NAME = "quickpost-studio-v1";
+const CACHE_NAME = "quickpost-studio-static-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./manifest.json",
+  "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
@@ -40,8 +40,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
-  // Never cache external AI image generation responses or cross-origin APIs
   if (url.origin !== self.location.origin) {
     return;
   }

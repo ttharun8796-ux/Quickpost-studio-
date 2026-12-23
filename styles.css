@@ -881,3 +881,14 @@ select {
     max-height: 400px;
   }
 }
+
+.tab-panel[hidden]{display:none !important;}
+.is-hidden{display:none !important;}
+.header-title-wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.inline-label{display:inline-flex;align-items:center;gap:6px;}
+.btn-row-end{justify-content:flex-end;}
+.note-box-text{margin:6px 0 10px;white-space:pre-line;}
+.note-box-text-last{margin:6px 0 0;white-space:pre-line;}
+.status-chip-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.hook-copy{flex:1;min-width:0;}
+.chip-flex{flex:1;}

@@ -1,8 +1,8 @@
 {
   "name": "QuickPost Studio",
   "short_name": "QuickPost",
-  "description": "100% free, zero-ads mobile-first creator studio for YouTubers, Instagram/Facebook creators, and farmers with Telugu, Hindi, and English support.",
-  "start_url": "./",
+  "description": "100% free, zero-ads creator studio PWA for YouTubers, Instagram/Facebook creators, and farmers with Telugu, Hindi, and English support.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
